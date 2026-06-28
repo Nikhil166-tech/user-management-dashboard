@@ -11,20 +11,25 @@ export function parseFullName(fullName) {
   }
   
   const trimmed = fullName.trim();
-  const index = trimmed.indexOf(' ');
+  const parts = trimmed.split(/\s+/);
   
-  if (index === -1) {
+  if (parts.length === 0 || !parts[0]) {
+    return { firstName: '', lastName: '' };
+  }
+  
+  if (parts.length === 1) {
     return {
-      firstName: trimmed,
+      firstName: parts[0],
       lastName: ''
     };
   }
   
   return {
-    firstName: trimmed.substring(0, index),
-    lastName: trimmed.substring(index + 1)
+    firstName: parts[0],
+    lastName: parts.slice(1).join(' ')
   };
 }
+
 
 /**
  * Combines first name and last name into a single formatted full name.
