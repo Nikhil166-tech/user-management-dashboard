@@ -1,114 +1,182 @@
-# NexVihara - User Management Dashboard
+# User Management Dashboard
 
-NexVihara is a premium, glassmorphic, and ultra-responsive User Management Dashboard web application. Built using **React**, **Vite**, and **Vanilla CSS**, it interfaces with the JSONPlaceholder REST API to allow administrators to view, add, edit, and delete user profiles, while simulating complete CRUD state updates.
-
----
-
-## 🚀 Key Features
-
-* **Complete CRUD Interface**: Fetch, search, sort, filter, add, edit, and delete user profiles.
-* **Granular Multi-Field Filters**: Pop-up panel supporting compound filter queries (First Name, Last Name, Email, Department).
-* **Robust Form Validation**: Comprehensive client-side checks for required fields, min-character lengths, invalid symbols, and email regex, with dynamic input-focus highlighting.
-* **Persistent Local-State Sync**: Combines remote data with a synchronized `LocalStorage` state to simulate additions, modifications, and deletions in a realistic manner.
-* **Aesthetic & Responsive Styling**:
-  * Harmonious HSL color palettes with a modern Glassmorphism theme.
-  * A seamless **Dark Mode/Light Mode** theme toggle.
-  * Mobile responsiveness that transitions the desktop grid table into beautiful, readable card segments on small viewports.
-  * Subtle micro-animations (scale-up modal entry, fade-in alert toast, slide-up skeletons).
-* **Sorting & Pagination**: Custom sorted column headers (ascending/descending indicator animations) and limit controls (10, 25, 50, 100).
-* **Comprehensive Testing**: Automated unit and integration testing using **Vitest** and **React Testing Library** (jsdom).
+A modern, responsive User Management Dashboard built with **React**, **Vite**, and **Vanilla CSS**. The application integrates with the **JSONPlaceholder REST API** to perform user management operations while simulating complete CRUD functionality using local state and LocalStorage.
 
 ---
 
-## 📁 Directory Structure
+# 🚀 Features
+
+* Complete CRUD Interface (View, Add, Edit, Delete)
+* Search users by name, email, or department
+* Sort users by different fields
+* Multi-field Filter Popup
+* Pagination with 10, 25, 50, and 100 records per page
+* Client-side Form Validation
+* Error Handling for failed API requests
+* LocalStorage synchronization for persistent mock CRUD operations
+* Responsive Design (Desktop & Mobile)
+* Dark/Light Theme
+* Unit & Integration Testing using Vitest and React Testing Library
+
+---
+
+# 🌐 API Used
+
+**JSONPlaceholder REST API**
+
+Endpoint:
 
 ```
-c:\Users\ithar\OneDrive\Desktop\Tacnique Assigment\
+https://jsonplaceholder.typicode.com/users
+```
+
+Since JSONPlaceholder is a mock API, POST, PUT, and DELETE requests return successful responses without permanently updating server data. The application simulates persistence using React state and LocalStorage.
+
+---
+
+# ✅ Assignment Requirements
+
+* ✔ Display Users
+* ✔ Add User
+* ✔ Edit User
+* ✔ Delete User
+* ✔ Search
+* ✔ Sorting
+* ✔ Multi-field Filter
+* ✔ Pagination (10, 25, 50, 100)
+* ✔ Responsive UI
+* ✔ Client-side Validation
+* ✔ Error Handling
+* ✔ LocalStorage Persistence
+* ✔ Unit & Integration Tests
+
+---
+
+# 📁 Project Structure
+
+```
+user-management-dashboard/
 ├── src/
-│   ├── components/         # Modular UI Components
-│   │   ├── FilterPopup.jsx     # Granular popup filters
-│   │   ├── Toast.jsx           # Floating status notification alerts
-│   │   ├── UserFormModal.jsx   # Form modal for Add & Edit operations
-│   │   └── UserTable.jsx       # Custom table with mobile card-view media queries
-│   ├── services/           # Service Layer
-│   │   └── api.js              # REST service for JSONPlaceholder `/users`
-│   ├── styles/             # CSS Design System
-│   │   └── index.css           # Root styles, theme HSL variables, and animations
-│   ├── utils/              # Helper utilities
-│   │   └── helpers.js          # Name parser combiners and form validation rules
-│   ├── tests/              # Testing suite
-│   │   ├── setup.js            # Vitest DOM configuration
-│   │   ├── App.test.jsx        # Dashboard integration flows
-│   │   ├── UserFormModal.test.jsx # Form interaction & validation errors
-│   │   └── validation.test.js  # Independent validation helpers tests
-│   ├── App.jsx             # Parent dashboard state controller
-│   └── main.jsx            # Application mount point
-├── index.html              # Main page scaffolding (Inter/Outfit Google Fonts, SEO meta)
-├── vite.config.js          # Vite React plugin & Vitest environment
-├── package.json            # NPM dependencies & test/build scripts
-└── README.md               # Setup walkthrough and project documentation
+│   ├── components/
+│   │   ├── FilterPopup.jsx
+│   │   ├── Toast.jsx
+│   │   ├── UserFormModal.jsx
+│   │   └── UserTable.jsx
+│   ├── services/
+│   │   └── api.js
+│   ├── styles/
+│   │   └── index.css
+│   ├── utils/
+│   │   └── helpers.js
+│   ├── tests/
+│   │   ├── setup.js
+│   │   ├── App.test.jsx
+│   │   ├── UserFormModal.test.jsx
+│   │   └── validation.test.js
+│   ├── App.jsx
+│   └── main.jsx
+├── public/
+├── index.html
+├── package.json
+├── vite.config.js
+├── README.md
 ```
 
 ---
 
-## 🛠️ Setup & Running Instructions
+# 🛠️ Setup & Run Instructions
 
-### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed (v18+ recommended).
+## Prerequisites
 
-### 1. Install Dependencies
-In the root directory, run:
+* Node.js (v18 or later)
+* npm
+
+## Install Dependencies
+
 ```bash
 npm install
 ```
 
-### 2. Run the Development Server
-Launch the local development environment:
+## Run the Development Server
+
 ```bash
 npm run dev
 ```
-Open your browser and navigate to the local address outputted in your console (usually `http://localhost:5173`).
 
-### 3. Run the Test Suites
-Execute all unit and integration tests:
+Open the application in your browser using the local URL displayed in the terminal (typically `http://localhost:5173`).
+
+## Run Tests
+
 ```bash
 npm run test
 ```
 
-### 4. Build for Production
-Verify typescript compliance and compile the application:
+## Build for Production
+
 ```bash
 npm run build
 ```
 
 ---
 
-## 📝 Design Assumptions & Strategy
+# 📝 Design Assumptions
 
-1. **API Intercepting & Persistence**: JSONPlaceholder is a static mock API. Post, Put, and Delete operations return mock HTTP success status codes but will not modify remote data. To create a working dashboard, successful API actions update a local list in React state, which is cached to `LocalStorage`.
-2. **Schema Translation**: The remote API contains full names (`name`) and nested company details (`company.name`). To display separate first name, last name, and department details:
-   - `name` is parsed by splitting on the first whitespace separator.
-   - `company.name` maps directly to the user's `Department`.
-   - Creating or editing a user maps these back into the payload body expected by the backend.
+### API Persistence
 
----
+JSONPlaceholder does not permanently store POST, PUT, or DELETE operations. Therefore, the application synchronizes successful API responses with LocalStorage to simulate persistent CRUD functionality.
 
-## 🧠 Development Challenges & Reflections
+### User Data Mapping
 
-### 1. Read-Only Backend Synchronization
-* *Challenge*: Standard applications depend on a persistent database. Modifying or deleting a user, or adding a new record, would disappear upon page refresh.
-* *Solution*: Created a hybrid state-caching mechanism. Upon the first application mount, it checks `LocalStorage`. If empty, it pulls from the API, transforms the structure, and commits to cache. Subsequent updates (Add/Edit/Delete) update state and local cache, making the dashboard behave like a full-scale persistent CRUD system.
+The API provides a single `name` field and nested `company.name`.
 
-### 2. Desktop Tables on Small Screen Widths
-* *Challenge*: Standard HTML tables with many columns (ID, First Name, Last Name, Email, Department, Actions) either overflow off-screen or squeeze column data on mobile.
-* *Solution*: Implemented custom CSS media queries that convert table rows (`<tr>`) and cells (`<td>`) to block elements on viewports smaller than `768px`. The table headers are hidden, and each block cell renders its attribute `data-label` on the left and value on the right, turning rows into responsive vertical card components.
+The application:
+
+* Splits `name` into First Name and Last Name.
+* Maps `company.name` to Department.
+* Reconstructs the payload during Create and Update operations.
 
 ---
 
-## 🔮 Future Improvements (Given More Time)
+# 🧠 Development Challenges & Reflections
 
-If allotted more development time, I would implement:
-1. **Full Backend Support**: Build a lightweight Node/Express/MongoDB service to replace JSONPlaceholder.
-2. **Infinite Scrolling option**: Provide a toggle option in the settings to switch from paginated views to infinite scroll.
-3. **Advanced Audit Trails**: A panel showing histories of actions made during the session (e.g., "User John Doe created at 12:40").
-4. **Framer Motion Integration**: Add fluid transitions for modal overlays, card switches, and list entry items.
+## 1. Mock Backend Persistence
+
+**Challenge**
+
+JSONPlaceholder does not permanently save newly created, updated, or deleted users.
+
+**Solution**
+
+Implemented a hybrid persistence layer using React state and LocalStorage. The application initially fetches users from the API and stores them locally. All subsequent CRUD operations update both the application state and LocalStorage, providing a realistic user experience.
+
+---
+
+## 2. Responsive Data Table
+
+**Challenge**
+
+Displaying multiple table columns on mobile devices caused layout issues and poor readability.
+
+**Solution**
+
+Implemented responsive CSS that transforms table rows into stacked card layouts for smaller screens. This improves readability while preserving all user information.
+
+---
+
+# 🔮 Future Improvements
+
+Given additional development time, the following enhancements would be implemented:
+
+* Replace JSONPlaceholder with a real backend (Node.js + Express + PostgreSQL/MongoDB)
+* Add authentication and role-based authorization
+* Support Infinite Scrolling alongside pagination
+* Add audit logs for CRUD operations
+* Export users to CSV or Excel
+* Improve animations using Framer Motion
+* Add advanced filtering and saved filter presets
+
+---
+
+# 📄 License
+
+This project was developed as part of a Frontend Technical Assessment.

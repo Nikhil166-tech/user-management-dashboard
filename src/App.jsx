@@ -15,6 +15,7 @@ import UserTable from './components/UserTable';
 import UserFormModal from './components/UserFormModal';
 import FilterPopup from './components/FilterPopup';
 import Toast from './components/Toast';
+import ConfirmModal from './components/ConfirmModal';
 
 export default function App() {
   // --- State Variables ---
@@ -45,6 +46,10 @@ export default function App() {
   const [selectedUser, setSelectedUser] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [toasts, setToasts] = useState([]);
+
+  // Delete confirmation modal state
+  const [confirmTarget, setConfirmTarget] = useState(null); // user staged for deletion
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // --- Initial Data Load (JSONPlaceholder API / LocalStorage Cache) ---
   useEffect(() => {
@@ -121,29 +126,39 @@ export default function App() {
     setIsFormOpen(true);
   };
 
-  const handleDeleteClick = async (user) => {
-    if (!window.confirm(`Are you sure you want to delete ${user.firstName} ${user.lastName}?`)) {
-      return;
-    }
+  // Open the styled confirm dialog — no window.confirm
+  const handleDeleteClick = (user) => {
+    setConfirmTarget(user);
+  };
 
+  // Executes after the user clicks "Yes, Delete" inside ConfirmModal
+  const handleConfirmDelete = async () => {
+    if (!confirmTarget) return;
+    setIsDeleting(true);
     try {
-      addToast(`Deleting ${user.firstName}...`, 'success');
-      await api.deleteUser(user.id);
-      
-      const updatedUsers = users.filter((u) => u.id !== user.id);
+      await api.deleteUser(confirmTarget.id);
+
+      const updatedUsers = users.filter((u) => u.id !== confirmTarget.id);
       setUsers(updatedUsers);
       localStorage.setItem('vihara_dashboard_users', JSON.stringify(updatedUsers));
-      
+
       // Handle edge case where deleted user was sole occupant of last page
       const maxPages = Math.ceil(updatedUsers.length / pageSize);
       if (currentPage > maxPages && maxPages > 0) {
         setCurrentPage(maxPages);
       }
-      
-      addToast('User deleted successfully', 'success');
+
+      addToast(`${confirmTarget.firstName} ${confirmTarget.lastName} deleted successfully`, 'success');
+      setConfirmTarget(null);
     } catch (err) {
       addToast(`Failed to delete user: ${err.message}`, 'error');
+    } finally {
+      setIsDeleting(false);
     }
+  };
+
+  const handleCancelDelete = () => {
+    if (!isDeleting) setConfirmTarget(null);
   };
 
   const handleFormSubmit = async (formData) => {
@@ -461,6 +476,15 @@ export default function App() {
         onClose={() => setIsFilterOpen(false)}
         onApply={handleApplyFilters}
         onClear={handleClearFilters}
+      />
+
+      {/* Styled Delete Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!confirmTarget}
+        user={confirmTarget}
+        isDeleting={isDeleting}
+        onConfirm={handleConfirmDelete}
+        onCancel={handleCancelDelete}
       />
 
       {/* Add / Edit Form Modal */}
